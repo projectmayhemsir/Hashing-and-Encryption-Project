@@ -1,0 +1,50 @@
+import os  # A Python library that gives the ability to work with files and directories in the OS. Source: https://www.w3schools.com/python/module_os.asp
+import hashlib # A Python library that enables the MD5 hash functions to work. Source: https://www.geeksforgeeks.org/python/hashlib-module-in-python/
+
+MD5_hash = "d9643115dc80d566d9b985d287451de3" # Variable assignment for MD5 hash
+
+plaintext_files = "C:/Users/IT&School/Downloads/Milestone_1_dataset/Milestone_1_dataset/plain_files" # Location of plaintext files in directory
+
+def MD5_plaintext_calculation(file_path): #Function to determine the MD5 hash of each plaintext file Source: https://www.geeksforgeeks.org/python/hashlib-module-in-python/
+
+    hashing = hashlib.md5() # Enables the MD5 hash function
+
+    with open(file_path, "rb") as file: # Read and update the hash of each plaintext file
+
+        while True:
+
+            text = file.read(8192)  # Break the files into 8 KB sections to make them easier to read and not disrupt memory resources Source: https://stackoverflow.com/questions/1131220/get-the-md5-hash-of-big-files-in-python
+
+            if not text:
+
+                break
+
+            hashing.update(text) # Update the hashing function with the MD5 hashes of the plaintext files
+
+    return hashing.hexdigest() # Returns the data as a hexadecimal format Source: https://www.geeksforgeeks.org/python/hashlib-module-in-python/
+
+def determine_matching_hash(directory, MD5_hash): # Find which plaintext file matches the MD5 hash
+
+    for plaintext in os.listdir(directory): # Iterate through each file in the directory and determine the MD5 hash
+
+        file_path = os.path.join(directory, plaintext)
+
+        if os.path.isfile(file_path): # Check every file path to make sure it is valid Source: https://www.geeksforgeeks.org/python/python-os-path-isfile-method/
+
+            plaintext_hash = MD5_plaintext_calculation(file_path)
+
+            if plaintext_hash == MD5_hash: # If the hash matches the target hash the return the plaintext name
+
+                return plaintext
+
+    return None # If no matches are found then return no result
+
+matching_MD5_hash = determine_matching_hash(plaintext_files, MD5_hash) # Variable to store matching plaintext file
+
+if matching_MD5_hash: # Print the results
+
+    print(f"The matching MD5 hash is: {matching_MD5_hash}")
+
+else:
+
+    print("No file matches the MD5 hash.")
